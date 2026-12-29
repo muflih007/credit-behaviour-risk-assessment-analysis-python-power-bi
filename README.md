@@ -67,7 +67,7 @@ The project uses three source datasets.
 
 The common join key is `Client_ID`. An absent record should not automatically be converted to zero activity; missing and zero are different states.
 
-> **Data availability:** The repository package contains aggregate findings and a data dictionary. Row-level client files are kept outside the public project folder because the source provenance and public-release permission were not established from the supplied materials. See `Datasets/Original_Datasets/README.md` and `Datasets/Cleaned_Datasets/README.md`.
+> **Data availability:** The repository package contains aggregate findings and a data dictionary. Row-level client files are kept outside the public project folder because the source provenance and public-release permission were not established from the supplied materials. See `Documentation/Data_Dictionary.md` and `Documentation/Business_Analysis.md`.
 
 ### Important field definitions
 
@@ -125,11 +125,11 @@ The Python notebook follows six main stages.
 - Compared descriptive approval shares across activity and rule-based risk tiers.
 - Summarised segment-level metrics for Power BI and management review.
 
-The notebook is supplied with its code and markdown preserved, while saved outputs are cleared in the public copy to avoid exposing row-level client identifiers in notebook outputs. Its calculations have not been corrected or recalculated in this package. The documented data-quality issues remain visible in the analysis notes.
+The notebook is included in the repository at `Python/Credit Behaviour Analysis and Risk Assessment.ipynb`. Its calculations have not been corrected or recalculated. Review its saved outputs for client-level identifiers before public distribution; the data-quality issues are documented rather than presented as resolved.
 
 ## 6. Key findings, trends and patterns
 
-This section summarises the findings reported in the supplied executive presentation and dashboard. The aggregate tables are available in `Analytical_Outputs/Exported_Analysis_CSVs/`.
+This section summarises the findings reported in the supplied executive presentation and dashboard. The detailed interpretation is also documented in `Documentation/Business_Analysis.md`.
 
 ### Finding 1 — Recorded approval share declines across higher application-frequency groups
 
@@ -243,11 +243,11 @@ For a stronger future credit-risk assessment, add repayment status, delinquency 
 
 ## 8. Power BI dashboard
 
-The supplied report contains three pages. The public screenshot of the client drilldown has client ID values obscured.
+The supplied report contains three pages. The Risk Segmentation & Client Drilldown screenshot contains a client-level audit table. Confirm its identifiers are synthetic or authorised for public release before sharing.
 
 ### 8.1 Executive Overview
 
-![Executive Overview](PowerBI/Dashboard_Screenshots/01_Executive_Overview.webp)
+![Executive Overview](<PowerBI/Dashboard%20Screenshots/Executive%20Overview.png>)
 
 **Purpose:** Provide a portfolio-level view of client counts, applicant counts, applications, approvals, application rate and enquiry score, alongside the application/approval funnel and activity/risk breakdown.
 
@@ -255,7 +255,7 @@ The supplied report contains three pages. The public screenshot of the client dr
 
 ### 8.2 Credit Behaviour & Bivariate Drivers
 
-![Credit Behaviour and Drivers](PowerBI/Dashboard_Screenshots/02_Credit_Behaviour_and_Drivers.webp)
+![Credit Behaviour and Drivers](<PowerBI/Dashboard%20Screenshots/Credit%20Behaviour%20and%20Drivers.png>)
 
 **Purpose:** Compare six-month and one-year tradeline/enquiry averages by activity segment, show enquiry score and approval-rate comparisons across tiers, and summarise maximum three-month trade amount with application outcomes.
 
@@ -263,15 +263,13 @@ The supplied report contains three pages. The public screenshot of the client dr
 
 ### 8.3 Risk Segmentation & Client Drilldown
 
-![Risk Segmentation and Client Drilldown](PowerBI/Dashboard_Screenshots/03_Risk_Segmentation_and_Client_Drilldown.webp)
+![Risk Segmentation and Client Drilldown](<PowerBI/Dashboard%20Screenshots/Risk%20Segmentation%20and%20Client%20Drilldown.png>)
 
 **Purpose:** Present high-risk and engaged-client percentages, application/approval comparisons by tier, a client-level audit table and a risk-versus-engagement matrix.
 
-**Business use:** Explore how the dashboard's trade-activity tiers overlap with credit-activity mix. The visible Client_ID values are redacted in this repository screenshot. The tier is a descriptive heuristic, not a validated borrower-risk grade.
+**Business use:** Explore how the dashboard's trade-activity tiers overlap with credit-activity mix. The screenshot contains a client-level audit table; verify that its Client_ID values are synthetic or approved for public release. The tier is a descriptive heuristic, not a validated borrower-risk grade.
 
 ### 8.4 Power BI data model
-
-![Power BI Data Model](PowerBI/Dashboard_Screenshots/04_PowerBI_Data_Model.webp)
 
 The model uses `Dim_Client` as a shared client key connected to `base_file`, `enquiry_data` and `tradeline_data`. Validate cardinality, filter direction and unmatched-client behaviour in Power BI Desktop before relying on cross-table measures.
 
@@ -328,61 +326,44 @@ pip install -r requirements.txt
 ## 12. Repository structure
 
 ```text
-credit-behaviour-analysis-risk-assessment-python-power-bi/
+credit-behaviour-risk-assessment-analysis-python-power-bi/
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
-├── Datasets/
-│   ├── Original_Datasets/
-│   │   └── README.md
-│   └── Cleaned_Datasets/
-│       └── README.md
-├── Analytical_Outputs/
-│   └── Exported_Analysis_CSVs/
-│       ├── Dataset_Coverage_Summary.csv
-│       ├── Application_Approval_Baseline.csv
-│       ├── Application_Frequency_Approval_Share.csv
-│       ├── Credit_Activity_Enquiry_Summary.csv
-│       ├── Bivariate_Correlation_Summary.csv
-│       ├── Python_Risk_Profile_Summary.csv
-│       ├── PowerBI_Trade_Activity_Risk_Segments.csv
-│       └── Activity_Engagement_Summary.csv
-├── Python/
-│   └── Notebooks/
-│       └── Credit_Behaviour_Analysis_and_Risk_Assessment.ipynb
-├── PowerBI/
-│   ├── DAX_Measures_and_KPIs.md
-│   ├── Dashboard_Screenshots/
-│   │   ├── 01_Executive_Overview.webp
-│   │   ├── 02_Credit_Behaviour_and_Drivers.webp
-│   │   ├── 03_Risk_Segmentation_and_Client_Drilldown.webp
-│   │   └── 04_PowerBI_Data_Model.webp
-│   └── README.md
 ├── Documentation/
 │   ├── Business_Analysis.md
-│   ├── Data_Dictionary.md
-│   └── Publication_and_Data_Privacy.md
-└── Presentation/
-    ├── Credit_Behaviour_Risk_Assessment_Executive_Review_REDACTED.pptx
-    └── README.md
+│   ├── Credit_Behaviour_DAX_Measures_and_KPIs_Professional.docx
+│   └── Data_Dictionary.md
+├── PowerBI/
+│   ├── DAX_Measures_and_KPIs.md
+│   └── Dashboard Screenshots/
+│       ├── Executive Overview.png
+│       ├── Credit Behaviour and Drivers.png
+│       └── Risk Segmentation and Client Drilldown.png
+├── Presentation/
+│   └── Credit_Behaviour_Risk_Assessment_Executive_Review.pptx
+└── Python/
+    └── Credit Behaviour Analysis and Risk Assessment.ipynb
 ```
+
+**Power BI report file:** The PBIX file is not yet present in this repository. It will be added directly under `PowerBI/` after you upload your latest report.
 
 ## 13. How to access the project
 
 1. Start with this README to understand the business problem, datasets and findings.
 2. Review `Documentation/Data_Dictionary.md` for the actual fields in the source tables.
 3. Review `Documentation/Business_Analysis.md` for the detailed findings and caveats.
-4. Open the notebook in `Python/Notebooks/` to inspect the six-stage Python workflow. The public copy has saved outputs cleared; source data is not included in this public folder.
-5. Review the four dashboard/model screenshots in `PowerBI/Dashboard_Screenshots/`.
+4. Open `Python/Credit Behaviour Analysis and Risk Assessment.ipynb` to inspect the six-stage Python workflow. Review saved outputs for client-level identifiers before public distribution.
+5. Review the three dashboard screenshots in `PowerBI/Dashboard Screenshots/`.
 6. Review the DAX measures and executive presentation for the management-reporting approach.
 
-The notebook expects source files named `base_file.csv`, `enquiry_data.csv` and `tradeline_data.csv` in its working directory. The row-level source files are not included in the public package pending confirmation of source provenance and release permission. If you have authorised local copies, place them in the notebook's working directory before running it.
+The notebook expects source files named `base_file.csv`, `enquiry_data.csv` and `tradeline_data.csv` in its working directory. The row-level source files are not included in this repository pending confirmation of source provenance and release permission. If you have authorised local copies, place them in the notebook's working directory before running it.
 
 ## 14. Publication and data privacy
 
-The supplied source and processed datasets contain client-level identifiers alongside credit-behaviour and application information. The source provenance and public-release permission were not established from the uploaded materials. For that reason, row-level CSVs and the PBIX file are kept outside the public project folder in the companion local-only folder in this ZIP.
+The supplied source and processed datasets contain client-level identifiers alongside credit-behaviour and application information. The source provenance and public-release permission were not established from the uploaded materials. For that reason, row-level CSVs and the PBIX file are not included in this public repository. The latest PBIX will be added to `PowerBI/` after you upload it.
 
-The public drilldown screenshot and executive presentation copy have client ID values obscured. The video walkthrough is not included because it is not needed to understand, run or review the project. Upload only this repository folder to GitHub; do not upload the companion local-only folder.
+The dashboard drilldown screenshot, saved notebook outputs and executive presentation should be checked for client identifiers before public distribution. The video walkthrough is not included because it is not needed to understand, run or review the project. Do not assume numeric or pseudonymous Client_ID values are anonymous; confirm the records are synthetic or that public release is authorised.
 
 ## 15. Author
 
