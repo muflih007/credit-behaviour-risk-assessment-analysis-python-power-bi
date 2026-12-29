@@ -1,0 +1,20 @@
+# Local client-level source / transformed data — do not commit
+Datasets/Original_Datasets/*.csv
+Datasets/Cleaned_Datasets/*.csv
+Datasets/Cleaned_Datasets/*.txt
+base_file.csv
+enquiry_data.csv
+tradeline_data.csv
+
+# Power BI files may embed client-level records
+*.pbix
+
+# Notebook checkpoints / runtime
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
