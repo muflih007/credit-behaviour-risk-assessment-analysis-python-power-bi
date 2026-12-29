@@ -336,17 +336,19 @@ credit-behaviour-risk-assessment-analysis-python-power-bi/
 │   └── Data_Dictionary.md
 ├── PowerBI/
 │   ├── DAX_Measures_and_KPIs.md
-│   └── Dashboard Screenshots/
-│       ├── Executive Overview.png
-│       ├── Credit Behaviour and Drivers.png
-│       └── Risk Segmentation and Client Drilldown.png
+│   ├── Dashboard Screenshots/
+│   │   ├── Executive Overview.png
+│   │   ├── Credit Behaviour and Drivers.png
+│   │   └── Risk Segmentation and Client Drilldown.png
+│   └── Power BI File/
+│       └── Credit_risk_assesment_Dashboard.pbix
 ├── Presentation/
 │   └── Credit_Behaviour_Risk_Assessment_Executive_Review.pptx
 └── Python/
     └── Credit Behaviour Analysis and Risk Assessment.ipynb
 ```
 
-**Power BI report file:** The PBIX file is not yet present in this repository. It will be added directly under `PowerBI/` after you upload your latest report.
+The Power BI report file is stored in `PowerBI/Power BI File/`, while the three exported dashboard page images are kept separately in `PowerBI/Dashboard Screenshots/`.
 
 ## 13. How to access the project
 
@@ -355,13 +357,14 @@ credit-behaviour-risk-assessment-analysis-python-power-bi/
 3. Review `Documentation/Business_Analysis.md` for the detailed findings and caveats.
 4. Open `Python/Credit Behaviour Analysis and Risk Assessment.ipynb` to inspect the six-stage Python workflow. Review saved outputs for client-level identifiers before public distribution.
 5. Review the three dashboard screenshots in `PowerBI/Dashboard Screenshots/`.
-6. Review the DAX measures and executive presentation for the management-reporting approach.
+6. Open `PowerBI/Power BI File/Credit_risk_assesment_Dashboard.pbix` in Power BI Desktop to explore the interactive report.
+7. Review the DAX measures and executive presentation for the management-reporting approach.
 
 The notebook expects source files named `base_file.csv`, `enquiry_data.csv` and `tradeline_data.csv` in its working directory. The row-level source files are not included in this repository pending confirmation of source provenance and release permission. If you have authorised local copies, place them in the notebook's working directory before running it.
 
 ## 14. Publication and data privacy
 
-The supplied source and processed datasets contain client-level identifiers alongside credit-behaviour and application information. The source provenance and public-release permission were not established from the uploaded materials. For that reason, row-level CSVs and the PBIX file are not included in this public repository. The latest PBIX will be added to `PowerBI/` after you upload it.
+The supplied source and processed datasets contain client-level identifiers alongside credit-behaviour and application information. The source provenance and public-release permission were not established from the uploaded materials. For that reason, row-level CSVs are not included in this public repository. The PBIX file is included under `PowerBI/Power BI File/`; verify that its model, report pages, and any drill-through or tooltip views do not expose identifiable or unauthorised client-level information before public distribution.
 
 The dashboard drilldown screenshot, saved notebook outputs and executive presentation should be checked for client identifiers before public distribution. The video walkthrough is not included because it is not needed to understand, run or review the project. Do not assume numeric or pseudonymous Client_ID values are anonymous; confirm the records are synthetic or that public release is authorised.
 
